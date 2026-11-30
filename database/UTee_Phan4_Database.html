@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>UTee – Phan 4: Co so Du lieu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f4f8;color:#1a1a2e;min-height:100vh}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:24px 32px;display:flex;align-items:center;gap:16px}
+header .logo{font-size:3rem}
+header h1{font-size:1.7rem;font-weight:800}
+header p{opacity:.8;font-size:.9rem;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;padding:18px 24px;background:#fff;border-bottom:2px solid #e2e8f0}
+.stat{background:#f8fafc;border-radius:12px;padding:14px 10px;text-align:center;border:1px solid #e2e8f0}
+.stat .n{font-size:2.2rem;font-weight:900;color:#1e40af;line-height:1}
+.stat .l{font-size:.72rem;color:#64748b;margin-top:4px;font-weight:600}
+nav{background:#1e3a8a;display:flex;gap:2px;padding:0 20px;overflow-x:auto;white-space:nowrap}
+nav a{color:#93c5fd;padding:13px 16px;text-decoration:none;font-size:.85rem;font-weight:600;border-bottom:3px solid transparent;display:inline-block;transition:.15s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav a.on{color:#fff;border-bottom-color:#60a5fa}
+.sec{display:none;padding:20px 24px 40px}
+.sec.on{display:block}
+h2{font-size:1.15rem;font-weight:700;color:#1e3a8a;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #dbeafe}
+.wrap{overflow-x:auto;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.85rem}
+th{background:#1e40af;color:#fff;padding:10px 14px;text-align:left;font-weight:700;white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:last-child td{border:0}
+tr:nth-child(even){background:#f8fafc}
+tr:hover{background:#eff6ff}
+.center{text-align:center}
+code{background:#eff6ff;color:#1e40af;padding:2px 7px;border-radius:5px;font-size:.8rem}
+.badge{padding:3px 9px;border-radius:20px;font-size:.75rem;font-weight:700;display:inline-block;white-space:nowrap}
+.b-sv{background:#dbeafe;color:#1e40af}
+.b-adm{background:#fce7f3;color:#9d174d}
+.b-ok{background:#dcfce7;color:#15803d}
+.b-no{background:#fee2e2;color:#b91c1c}
+.b-fin{background:#dbeafe;color:#1d4ed8}
+.b-mk{background:#fef9c3;color:#a16207}
+.b-doc{background:#ede9fe;color:#6d28d9}
+.type-req{background:#dbeafe;color:#1e40af}
+.type-elc{background:#d1fae5;color:#065f46}
+.type-gen{background:#fef3c7;color:#92400e}
+.g-hi{color:#15803d;font-weight:800}
+.g-md{color:#b45309;font-weight:700}
+.g-lo{color:#b91c1c;font-weight:800}
+.s-fail{color:#dc2626;font-weight:800}
+.info-box{background:#1e3a8a;color:#fff;border-radius:12px;padding:18px 22px;margin-bottom:20px;line-height:2;font-size:.88rem}
+.info-box strong{color:#93c5fd}
+.fbar{margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fbar input,.fbar select{padding:7px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:.85rem}
+.fbar input:focus,.fbar select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎓</div>
+  <div>
+    <h1>UTee Chatbot AI — Phan 4: Co so Du lieu</h1>
+    <p>Do an 1 &nbsp;|&nbsp; SQLite 3 &nbsp;|&nbsp; 10 bang &nbsp;|&nbsp; Du lieu giam lap phuc vu Demo &amp; Kiem thu</p>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">4</div><div class="l">Tai khoan</div></div>
+  <div class="stat"><div class="n">3</div><div class="l">Sinh vien</div></div>
+  <div class="stat"><div class="n">43</div><div class="l">Mon hoc</div></div>
+  <div class="stat"><div class="n">50</div><div class="l">Ban ghi diem</div></div>
+  <div class="stat"><div class="n">15</div><div class="l">TKB ky 2026_1</div></div>
+  <div class="stat"><div class="n">8</div><div class="l">Lich thi T12</div></div>
+  <div class="stat"><div class="n">26</div><div class="l">Tai lieu RAG</div></div>
+  <div class="stat"><div class="n">10</div><div class="l">Bang du lieu</div></div>
+</div>
+
+<nav>
+  <a href="#" class="on" onclick="show('info',this);return false">📋 Tong quan</a>
+  <a href="#" onclick="show('users',this);return false">👤 users (4)</a>
+  <a href="#" onclick="show('students',this);return false">🎓 students (3)</a>
+  <a href="#" onclick="show('courses',this);return false">📚 courses (43)</a>
+  <a href="#" onclick="show('enrollments',this);return false">📊 enrollments (50)</a>
+  <a href="#" onclick="show('timetable',this);return false">🗓 timetable (15)</a>
+  <a href="#" onclick="show('exams',this);return false">📝 exams (8)</a>
+  <a href="#" onclick="show('documents',this);return false">📄 documents (26)</a>
+</nav>
+
+<div id="s-info" class="sec on">
+  <h2>Thong tin Tong quan</h2>
+  <div class="info-box">
+    <div>Engine: <strong>SQLite 3</strong> (Python built-in — khong can cai them)</div>
+    <div>File DB: <strong>C:\Users\Admin\AppData\Local\Temp\utee_sqlite\utee.db</strong></div>
+    <div>Embedding: <strong>vector(768)</strong> luu dang JSON TEXT | Tim kiem: <strong>numpy cosine similarity</strong></div>
+    <div>Khoi tao DB: <strong>python database\init_db.py --seed</strong></div>
+    <div>Ket noi DBeaver: SQLite → chon file DB o duong dan tren</div>
+  </div>
+  <h2 style="margin-top:20px">Schema 10 Bang (Phan 4)</h2>
+  <div class="wrap"><table>
+    <tr><th>#</th><th>Bang</th><th>Mo ta</th><th>Truong chinh (theo Spec Phan 4)</th></tr>
+    <tr><td>1</td><td><code>users</code></td><td>Tai khoan dang nhap</td><td>user_id · username · password_hash (bcrypt) · role (student|admin) · full_name · is_active · created_at</td></tr>
+    <tr><td>2</td><td><code>students</code></td><td>Ho so SV (1-1 voi users)</td><td>student_id · user_id · major_name · class_name · cohort · total_credits_earned · current_gpa</td></tr>
+    <tr><td>3</td><td><code>courses</code></td><td>Danh muc hoc phan</td><td>course_id · course_name · credits · prerequisite_course_id</td></tr>
+    <tr><td>4</td><td><code>enrollments</code></td><td>Bang diem / KQHT</td><td>id · user_id · course_id · semester · grade_score (thang 10) · grade_letter · is_passed</td></tr>
+    <tr><td>5</td><td><code>timetable</code></td><td>Thoi khoa bieu tuan</td><td>id · user_id · course_id · day_of_week · start_period · end_period · room · lecturer_name</td></tr>
+    <tr><td>6</td><td><code>exams</code></td><td>Lich thi hoc ky</td><td>id · user_id · course_id · exam_date · exam_time · room · exam_format (Tu luan|Trac nghiem|Van dap)</td></tr>
+    <tr><td>7</td><td><code>documents</code></td><td>Kho tai lieu RAG</td><td>id · file_name · title · file_path · source_url · document_type · effective_date · uploaded_at</td></tr>
+    <tr><td>8</td><td><code>document_chunks</code></td><td>Doan van ban + Vector</td><td>chunk_id · doc_id · chunk_index · chunk_text · embedding (JSON 768d) · metadata (JSON)</td></tr>
+    <tr><td>9</td><td><code>conversations</code></td><td>Phien hoi thoai</td><td>id · user_id (NULL=khach) · title · created_at</td></tr>
+    <tr><td>10</td><td><code>messages</code></td><td>Tin nhan chat</td><td>id · conversation_id · sender_role (user|assistant) · content · sources (JSON trich dan)</td></tr>
+  </table></div>
+
+  <h2 style="margin-top:24px">4 Kich ban Demo (Spec Phan 4)</h2>
+  <div class="wrap"><table>
+    <tr><th>Tai khoan</th><th>Ma SV / Role</th><th>Du lieu giam lap</th><th>Muc dich demo</th></tr>
+    <tr><td><b>Nguyen Van A</b> <span class="badge b-sv">SV Gioi</span></td><td><code>21010001</code></td><td>70 TC tich luy · GPA 3.40 · Khong no mon · Du TKB + 3 mon thi T12</td><td>Hoi lich hoc, lich thi, tra cuu ket qua xuat sac</td></tr>
+    <tr><td><b>Tran Thi B</b> <span class="badge b-no">No mon</span></td><td><code>21010002</code></td><td>68 TC · GPA 2.65 · No 2 mon F: Toan A2 + LT C++ · Co lich thi lai T12</td><td>Demo ky thi lai, cach dang ky hoc lai, ket hop SQL+RAG</td></tr>
+    <tr><td><b>Le Van C</b> <span class="badge b-doc">Nam 1</span></td><td><code>23010003</code></td><td>0 TC · GPA 0.00 · Chi co TKB tuan dau ky 2026_1</td><td>Tra cuu lich hoc, thu tuc sinh vien dau khoa</td></tr>
+    <tr><td><b>Admin UTT</b> <span class="badge b-adm">Admin</span></td><td><code>admin_demo</code></td><td>Quyen quan tri toan he thong</td><td>Upload PDF, xoa tai lieu, xem thong ke he thong</td></tr>
+  </table></div>
+</div>
+
+<div id="s-users" class="sec">
+  <h2>Bang users — Tai khoan nguoi dung (4 ban ghi)</h2>
+  <div class="wrap"><table>
+    <tr><th>user_id</th><th>username</th><th>role</th><th>full_name</th><th>is_active</th><th>created_at</th></tr>
+    <tr><td><code>usr-0001</code></td><td><b>admin_demo</b></td><td><span class="badge b-adm">Admin</span></td><td>Admin UTT</td><td><span class="badge b-ok">Active</span></td><td>2026-11-17 23:11:52</td></tr><tr><td><code>usr-0002</code></td><td><b>21010001</b></td><td><span class="badge b-sv">Sinh vien</span></td><td>Nguyen Van A</td><td><span class="badge b-ok">Active</span></td><td>2026-11-17 23:11:52</td></tr><tr><td><code>usr-0003</code></td><td><b>21010002</b></td><td><span class="badge b-sv">Sinh vien</span></td><td>Tran Thi B</td><td><span class="badge b-ok">Active</span></td><td>2026-11-17 23:11:52</td></tr><tr><td><code>usr-0004</code></td><td><b>23010003</b></td><td><span class="badge b-sv">Sinh vien</span></td><td>Le Van C</td><td><span class="badge b-ok">Active</span></td><td>2026-11-17 23:11:52</td></tr>
+  </table></div>
+</div>
+
+<div id="s-students" class="sec">
+  <h2>Bang students — Ho so sinh vien (3 ban ghi)</h2>
+  <div class="wrap"><table>
+    <tr><th>student_id</th><th>full_name</th><th>username</th><th>major_name</th><th>class_name</th><th>cohort</th><th>TC tich luy</th><th>GPA</th></tr>
+    <tr><td><code>stu-0001</code></td><td><b>Nguyen Van A</b></td><td>21010001</td><td>Cong nghe thong tin</td><td>72DCHT21</td><td>K72</td><td class='center'>70</td><td class='center g-hi'>3.40</td></tr><tr><td><code>stu-0002</code></td><td><b>Tran Thi B</b></td><td>21010002</td><td>Cong nghe thong tin</td><td>72DCHT21</td><td>K72</td><td class='center'>68</td><td class='center g-md'>2.65</td></tr><tr><td><code>stu-0003</code></td><td><b>Le Van C</b></td><td>23010003</td><td>Cong nghe thong tin</td><td>74DCHT23</td><td>K74</td><td class='center'>0</td><td class='center g-lo'>0.00</td></tr>
+  </table></div>
+</div>
+
+<div id="s-courses" class="sec">
+  <h2>Bang courses — Danh muc 43 mon hoc CNTT-UTT</h2>
+  <div class="fbar">
+    <input id="csrch" placeholder="Tim ten mon hoc..." onkeyup="filt('ctbl',this.value,1)" style="width:260px">
+    <select onchange="filtc('ctbl',this.value,3)">
+      <option value="">Tat ca loai</option>
+      <option value="required">required</option>
+      <option value="elective">elective</option>
+      <option value="general">general</option>
+    </select>
+  </div>
+  <div class="wrap"><table id="ctbl">
+    <tr><th>course_id</th><th>course_name</th><th>TC</th><th>course_type</th><th>Tien quyet</th><th>Khoa</th></tr>
+    <tr><td><code>EN101</code></td><td>Tieng Anh chuyen nganh CNTT</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td>—</td><td>Khoa Ngoai ngu</td></tr><tr><td><code>IT301</code></td><td>Lap trinh Python</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT302</code></td><td>Phat trien ung dung di dong</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT202</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT303</code></td><td>Dien toan dam may (Cloud)</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT107</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT304</code></td><td>Kiem thu phan mem</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT203</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT305</code></td><td>Lap trinh Java nang cao</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT306</code></td><td>Xu ly du lieu lon (Big Data)</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT201</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT307</code></td><td>Deep Learning</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT205</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT308</code></td><td>Phat trien game</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT309</code></td><td>Blockchain va ung dung</td><td class='center'>3</td><td><span class="badge type-elc">elective</span></td><td><code>IT208</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>GE101</code></td><td>Triet hoc Mac-Lenin</td><td class='center'>3</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Ly luan Chinh tri</td></tr><tr><td><code>GE102</code></td><td>Kinh te chinh tri Mac-Lenin</td><td class='center'>2</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Ly luan Chinh tri</td></tr><tr><td><code>GE103</code></td><td>Chu nghia xa hoi khoa hoc</td><td class='center'>2</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Ly luan Chinh tri</td></tr><tr><td><code>GE104</code></td><td>Lich su Dang Cong san Viet Nam</td><td class='center'>2</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Ly luan Chinh tri</td></tr><tr><td><code>GE105</code></td><td>Tu tuong Ho Chi Minh</td><td class='center'>2</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Ly luan Chinh tri</td></tr><tr><td><code>GE201</code></td><td>Giao duc the chat 1</td><td class='center'>1</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Giao duc The chat</td></tr><tr><td><code>GE202</code></td><td>Giao duc the chat 2</td><td class='center'>1</td><td><span class="badge type-gen">general</span></td><td><code>GE201</code></td><td>Khoa Giao duc The chat</td></tr><tr><td><code>GE301</code></td><td>Giao duc quoc phong</td><td class='center'>3</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Trung tam GDQP</td></tr><tr><td><code>MA101</code></td><td>Toan cao cap A1</td><td class='center'>4</td><td><span class="badge type-gen">general</span></td><td>—</td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>MA102</code></td><td>Toan cao cap A2</td><td class='center'>4</td><td><span class="badge type-gen">general</span></td><td><code>MA101</code></td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>IT101</code></td><td>Nhap mon Cong nghe thong tin</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td>—</td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT102</code></td><td>Lap trinh co ban (C)</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT101</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT103</code></td><td>Lap trinh huong doi tuong (C++)</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT104</code></td><td>Cau truc du lieu va giai thuat</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT105</code></td><td>Kien truc may tinh</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT101</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT106</code></td><td>He dieu hanh</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT105</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT107</code></td><td>Mang may tinh</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT105</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT201</code></td><td>Co so du lieu</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT202</code></td><td>Lap trinh web co ban</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT102</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT203</code></td><td>Cong nghe phan mem</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT201</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT204</code></td><td>Tri tue nhan tao</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>MA204</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT205</code></td><td>Hoc may (Machine Learning)</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT204</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT206</code></td><td>Xu ly ngon ngu tu nhien (NLP)</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT205</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT207</code></td><td>Thi giac may tinh (Computer Vision)</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT205</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT208</code></td><td>An toan thong tin</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>IT107</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT209</code></td><td>Do an tot nghiep</td><td class='center'>10</td><td><span class="badge type-req">required</span></td><td><code>IT203</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>IT210</code></td><td>Thuc tap chuyen nganh</td><td class='center'>5</td><td><span class="badge type-req">required</span></td><td><code>IT203</code></td><td>Khoa Cong nghe thong tin</td></tr><tr><td><code>MA201</code></td><td>Giai tich</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>MA102</code></td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>MA202</code></td><td>Dai so tuyen tinh</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>MA101</code></td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>MA203</code></td><td>Xac suat thong ke</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>MA102</code></td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>MA204</code></td><td>Toan roi rac</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>MA101</code></td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>PH101</code></td><td>Vat ly 1</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td>—</td><td>Khoa Khoa hoc Co ban</td></tr><tr><td><code>PH102</code></td><td>Vat ly 2</td><td class='center'>3</td><td><span class="badge type-req">required</span></td><td><code>PH101</code></td><td>Khoa Khoa hoc Co ban</td></tr>
+  </table></div>
+</div>
+
+<div id="s-enrollments" class="sec">
+  <h2>Bang enrollments — Bang diem (50 ban ghi)</h2>
+  <div class="fbar">
+    <select onchange="filtc('etbl',this.value,0)">
+      <option value="">Tat ca sinh vien</option>
+      <option value="Nguyen Van A">Nguyen Van A</option>
+      <option value="Tran Thi B">Tran Thi B</option>
+    </select>
+    <select onchange="filtc('etbl',this.value,5)">
+      <option value="">Tat ca ket qua</option>
+      <option value="Dat">Dat</option>
+      <option value="Truot">Truot</option>
+    </select>
+  </div>
+  <div class="wrap"><table id="etbl">
+    <tr><th>Sinh vien</th><th>Mon hoc</th><th>Hoc ky</th><th>grade_score</th><th>grade_letter</th><th>is_passed</th></tr>
+    <tr><td>Nguyen Van A</td><td>Triet hoc Mac-Lenin</td><td>2021_2</td><td class='center '>8.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Kinh te chinh tri Mac-Lenin</td><td>2021_2</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Giao duc the chat 1</td><td>2021_2</td><td class='center '>8.0</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Nhap mon Cong nghe thong tin</td><td>2021_2</td><td class='center '>8.8</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Toan cao cap A1</td><td>2021_2</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Vat ly 1</td><td>2021_2</td><td class='center '>7.0</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Chu nghia xa hoi khoa hoc</td><td>2022_1</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Lich su Dang Cong san Viet Nam</td><td>2022_1</td><td class='center '>8.8</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Giao duc the chat 2</td><td>2022_1</td><td class='center '>8.5</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Lap trinh co ban (C)</td><td>2022_1</td><td class='center '>8.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Toan cao cap A2</td><td>2022_1</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Vat ly 2</td><td>2022_1</td><td class='center '>7.5</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Tu tuong Ho Chi Minh</td><td>2022_2</td><td class='center '>8.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Lap trinh huong doi tuong (C++)</td><td>2022_2</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Cau truc du lieu va giai thuat</td><td>2022_2</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Kien truc may tinh</td><td>2022_2</td><td class='center '>8.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Toan roi rac</td><td>2022_2</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>He dieu hanh</td><td>2023_1</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Mang may tinh</td><td>2023_1</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Co so du lieu</td><td>2023_1</td><td class='center '>8.8</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Tieng Anh chuyen nganh CNTT</td><td>2023_2</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Lap trinh web co ban</td><td>2023_2</td><td class='center '>8.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Cong nghe phan mem</td><td>2023_2</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Tri tue nhan tao</td><td>2024_1</td><td class='center '>8.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Nguyen Van A</td><td>Lap trinh Python</td><td>2024_1</td><td class='center '>9.3</td><td class='center '><b>A</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Triet hoc Mac-Lenin</td><td>2021_2</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Kinh te chinh tri Mac-Lenin</td><td>2021_2</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Giao duc the chat 1</td><td>2021_2</td><td class='center '>7.0</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Nhap mon Cong nghe thong tin</td><td>2021_2</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Toan cao cap A1</td><td>2021_2</td><td class='center '>5.8</td><td class='center '><b>C+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Vat ly 1</td><td>2021_2</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Chu nghia xa hoi khoa hoc</td><td>2022_1</td><td class='center '>6.3</td><td class='center '><b>C+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Lich su Dang Cong san Viet Nam</td><td>2022_1</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Giao duc the chat 2</td><td>2022_1</td><td class='center '>7.5</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Lap trinh co ban (C)</td><td>2022_1</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Toan cao cap A2</td><td>2022_1</td><td class='center s-fail'>3.7</td><td class='center s-fail'><b>F</b></td><td class='center'><span class="badge b-no">Truot</span></td></tr><tr><td>Tran Thi B</td><td>Vat ly 2</td><td>2022_1</td><td class='center '>6.3</td><td class='center '><b>C+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Tu tuong Ho Chi Minh</td><td>2022_2</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Lap trinh huong doi tuong (C++)</td><td>2022_2</td><td class='center s-fail'>3.8</td><td class='center s-fail'><b>F</b></td><td class='center'><span class="badge b-no">Truot</span></td></tr><tr><td>Tran Thi B</td><td>Cau truc du lieu va giai thuat</td><td>2022_2</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Kien truc may tinh</td><td>2022_2</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Toan roi rac</td><td>2022_2</td><td class='center '>6.3</td><td class='center '><b>C+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>He dieu hanh</td><td>2023_1</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Mang may tinh</td><td>2023_1</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Co so du lieu</td><td>2023_1</td><td class='center '>7.3</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Tieng Anh chuyen nganh CNTT</td><td>2023_2</td><td class='center '>6.3</td><td class='center '><b>C+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Lap trinh web co ban</td><td>2023_2</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Cong nghe phan mem</td><td>2023_2</td><td class='center '>6.3</td><td class='center '><b>C+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Tri tue nhan tao</td><td>2024_1</td><td class='center '>6.8</td><td class='center '><b>B</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr><tr><td>Tran Thi B</td><td>Lap trinh Python</td><td>2024_1</td><td class='center '>7.8</td><td class='center '><b>B+</b></td><td class='center'><span class="badge b-ok">Dat</span></td></tr>
+  </table></div>
+</div>
+
+<div id="s-timetable" class="sec">
+  <h2>Bang timetable — Thoi khoa bieu ky 2026_1 (15 ban ghi)</h2>
+  <div class="wrap"><table>
+    <tr><th>Sinh vien</th><th>Mon hoc</th><th>Hoc ky</th><th>Thu</th><th>Tiet</th><th>Phong</th><th>lecturer_name</th></tr>
+    <tr><td><b>Le Van C</b></td><td>Triet hoc Mac-Lenin</td><td>2026_1</td><td class='center'>Thu 2</td><td class='center'>Tiet 7-9</td><td>P102</td><td>TS. Tran Thi Bich</td></tr><tr><td><b>Le Van C</b></td><td>Lap trinh co ban (C)</td><td>2026_1</td><td class='center'>Thu 7</td><td class='center'>Tiet 1-3</td><td>LAB2</td><td>ThS. Hoang Thi Nga</td></tr><tr><td><b>Le Van C</b></td><td>Nhap mon Cong nghe thong tin</td><td>2026_1</td><td class='center'>Thu 5</td><td class='center'>Tiet 7-9</td><td>LAB1</td><td>ThS. Pham Minh Tuan</td></tr><tr><td><b>Le Van C</b></td><td>Toan cao cap A1</td><td>2026_1</td><td class='center'>Thu 3</td><td class='center'>Tiet 1-3</td><td>P201</td><td>TS. Le Van Hung</td></tr><tr><td><b>Le Van C</b></td><td>Vat ly 1</td><td>2026_1</td><td class='center'>Thu 4</td><td class='center'>Tiet 7-9</td><td>P301</td><td>TS. Nguyen Thi Thu</td></tr><tr><td><b>Nguyen Van A</b></td><td>Lap trinh Python</td><td>2026_1</td><td class='center'>Thu 6</td><td class='center'>Tiet 7-9</td><td>LAB2</td><td>ThS. Hoang Van Duc</td></tr><tr><td><b>Nguyen Van A</b></td><td>Tri tue nhan tao</td><td>2026_1</td><td class='center'>Thu 2</td><td class='center'>Tiet 1-3</td><td>P201</td><td>TS. Nguyen Minh Tri</td></tr><tr><td><b>Nguyen Van A</b></td><td>Thi giac may tinh (Computer Vision)</td><td>2026_1</td><td class='center'>Thu 5</td><td class='center'>Tiet 4-6</td><td>LAB1</td><td>ThS. Pham Thi Lan</td></tr><tr><td><b>Nguyen Van A</b></td><td>Hoc may (Machine Learning)</td><td>2026_1</td><td class='center'>Thu 3</td><td class='center'>Tiet 4-6</td><td>P301</td><td>TS. Le Thi Hoa</td></tr><tr><td><b>Nguyen Van A</b></td><td>Xu ly ngon ngu tu nhien (NLP)</td><td>2026_1</td><td class='center'>Thu 4</td><td class='center'>Tiet 1-3</td><td>P302</td><td>PGS. Tran Van Nam</td></tr><tr><td><b>Tran Thi B</b></td><td>Tieng Anh chuyen nganh CNTT</td><td>2026_1</td><td class='center'>Thu 6</td><td class='center'>Tiet 4-6</td><td>P302</td><td>ThS. Nguyen Van Long</td></tr><tr><td><b>Tran Thi B</b></td><td>Toan cao cap A2</td><td>2026_1</td><td class='center'>Thu 2</td><td class='center'>Tiet 4-6</td><td>P101</td><td>TS. Nguyen Thi Mai</td></tr><tr><td><b>Tran Thi B</b></td><td>Phat trien ung dung di dong</td><td>2026_1</td><td class='center'>Thu 5</td><td class='center'>Tiet 1-3</td><td>LAB2</td><td>ThS. Vu Thi Thanh</td></tr><tr><td><b>Tran Thi B</b></td><td>Lap trinh huong doi tuong (C++)</td><td>2026_1</td><td class='center'>Thu 3</td><td class='center'>Tiet 7-9</td><td>LAB1</td><td>ThS. Pham Van Khanh</td></tr><tr><td><b>Tran Thi B</b></td><td>Tri tue nhan tao</td><td>2026_1</td><td class='center'>Thu 4</td><td class='center'>Tiet 4-6</td><td>P201</td><td>TS. Nguyen Minh Tri</td></tr>
+  </table></div>
+</div>
+
+<div id="s-exams" class="sec">
+  <h2>Bang exams — Lich thi T12/2026 (8 ban ghi)</h2>
+  <div class="wrap"><table>
+    <tr><th>Sinh vien</th><th>Mon hoc</th><th>exam_date</th><th>exam_time</th><th>room</th><th>exam_format</th><th>exam_type</th><th>Ghi chu</th></tr>
+    <tr><td><b>Nguyen Van A</b></td><td>Tri tue nhan tao</td><td>2026-12-10</td><td>07:30</td><td>F101</td><td>Tu luan</td><td><span class="badge b-fin">Cuoi ky</span></td><td></td></tr><tr><td><b>Tran Thi B</b></td><td>Tri tue nhan tao</td><td>2026-12-10</td><td>13:30</td><td>F102</td><td>Tu luan</td><td><span class="badge b-fin">Cuoi ky</span></td><td></td></tr><tr><td><b>Nguyen Van A</b></td><td>Hoc may (Machine Learning)</td><td>2026-12-12</td><td>07:30</td><td>F201</td><td>Trac nghiem</td><td><span class="badge b-fin">Cuoi ky</span></td><td></td></tr><tr><td><b>Tran Thi B</b></td><td>Phat trien ung dung di dong</td><td>2026-12-13</td><td>07:30</td><td>F201</td><td>Thuc hanh</td><td><span class="badge b-fin">Cuoi ky</span></td><td></td></tr><tr><td><b>Nguyen Van A</b></td><td>Xu ly ngon ngu tu nhien (NLP)</td><td>2026-12-15</td><td>13:30</td><td>F101</td><td>Tu luan</td><td><span class="badge b-fin">Cuoi ky</span></td><td></td></tr><tr><td><b>Tran Thi B</b></td><td>Tieng Anh chuyen nganh CNTT</td><td>2026-12-16</td><td>07:30</td><td>F102</td><td>Van dap</td><td><span class="badge b-fin">Cuoi ky</span></td><td></td></tr><tr><td><b>Tran Thi B</b></td><td>Toan cao cap A2</td><td>2026-12-20</td><td>07:30</td><td>F201</td><td>Tu luan</td><td><span class="badge b-mk">Thi lai</span></td><td>Thi lai lan 1 - Mon Toan cao cap A2</td></tr><tr><td><b>Tran Thi B</b></td><td>Lap trinh huong doi tuong (C++)</td><td>2026-12-22</td><td>13:30</td><td>LAB1</td><td>Thuc hanh</td><td><span class="badge b-mk">Thi lai</span></td><td>Thi lai lan 1 - Mon Lap trinh huong doi tuong C++</td></tr>
+  </table></div>
+</div>
+
+<div id="s-documents" class="sec">
+  <h2>Bang documents — Kho tai lieu RAG (26 ban ghi)</h2>
+  <div class="fbar">
+    <select onchange="filtc('dtbl',this.value,3)">
+      <option value="">Tat ca loai</option>
+      <option value="Quy">Quy che/QD</option>
+      <option value="So tay">So tay/HD</option>
+      <option value="CTDT">CTDT</option>
+      <option value="Mau">Mau don</option>
+      <option value="Thong">Thong bao</option>
+    </select>
+  </div>
+  <div class="wrap"><table id="dtbl">
+    <tr><th>id</th><th>file_name</th><th>title</th><th>document_type</th><th>effective_date</th><th>is_active</th></tr>
+    <tr><td><code>doc-23</code></td><td>lich_thi_2026_1.pdf</td><td>Thong bao lich thi chinh thuc ky 1 nam hoc 2026-2027</td><td><span class="badge b-doc">Thong bao</span></td><td>2026-10-15</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-24</code></td><td>ke_hoach_thuc_tap_2026.pdf</td><td>Thong bao ke hoach thuc tap chuyen nganh 2026</td><td><span class="badge b-doc">Thong bao</span></td><td>2026-08-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-25</code></td><td>thong_bao_hoc_bong.pdf</td><td>Thong bao tuyen sinh hoc bong 2026-2027</td><td><span class="badge b-doc">Thong bao</span></td><td>2026-09-15</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-26</code></td><td>lich_nghi_le_2026_2027.pdf</td><td>Thong bao lich nghi le, Tet va su kien nam hoc 2026-2027</td><td><span class="badge b-doc">Thong bao</span></td><td>2026-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-09</code></td><td>ctdt_cntt_2021.pdf</td><td>Chuong trinh dao tao nganh CNTT - He 2021</td><td><span class="badge b-doc">CTDT</span></td><td>2021-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-10</code></td><td>de_cuong_co_so_nganh.pdf</td><td>De cuong chi tiet mon hoc co so nganh CNTT</td><td><span class="badge b-doc">CTDT</span></td><td>2021-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-11</code></td><td>de_cuong_chuyen_nganh.pdf</td><td>De cuong chi tiet mon hoc chuyen nganh CNTT</td><td><span class="badge b-doc">CTDT</span></td><td>2022-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-12</code></td><td>ke_hoach_giang_day.xlsx</td><td>Ke hoach giang day toan khoa K72-K74</td><td><span class="badge b-doc">CTDT</span></td><td>2023-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-13</code></td><td>bang_quy_doi_diem.pdf</td><td>Bang diem chuan quy doi he 10 va he 4</td><td><span class="badge b-doc">CTDT</span></td><td>2021-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-19</code></td><td>don_xin_hoc_lai.docx</td><td>Mau don xin hoc lai, thi lai</td><td><span class="badge b-doc">Mau don</span></td><td>—</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-20</code></td><td>don_bao_luu.docx</td><td>Mau don xin bao luu ket qua hoc tap</td><td><span class="badge b-doc">Mau don</span></td><td>—</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-21</code></td><td>don_chuyen_nganh.docx</td><td>Mau don xin chuyen nganh / chuyen truong</td><td><span class="badge b-doc">Mau don</span></td><td>—</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-22</code></td><td>don_mien_giam_hoc_phi.docx</td><td>Mau don xin mien giam hoc phi</td><td><span class="badge b-doc">Mau don</span></td><td>—</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-14</code></td><td>so_tay_sv_2026_2027.pdf</td><td>So tay sinh vien nam hoc 2026-2027</td><td><span class="badge b-doc">So tay/HD</span></td><td>2026-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-15</code></td><td>huong_dan_cong_thong_tin.pdf</td><td>Huong dan su dung cong thong tin sinh vien</td><td><span class="badge b-doc">So tay/HD</span></td><td>2024-01-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-16</code></td><td>huong_dan_lms.pdf</td><td>Huong dan su dung he thong quan ly hoc tap (LMS)</td><td><span class="badge b-doc">So tay/HD</span></td><td>2024-01-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-17</code></td><td>quy_trinh_giay_to.pdf</td><td>Quy trinh xin cap cac loai giay to, xac nhan</td><td><span class="badge b-doc">So tay/HD</span></td><td>2024-06-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-18</code></td><td>thong_tin_ky_tuc_xa.pdf</td><td>Thong tin ve ky tuc xa va dich vu noi tru</td><td><span class="badge b-doc">So tay/HD</span></td><td>2026-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-01</code></td><td>quy_che_dao_tao.pdf</td><td>Quy che dao tao dai hoc he chinh quy theo tin chi</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2021-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-02</code></td><td>quy_che_sinh_vien.pdf</td><td>Quy che sinh vien dai hoc, cao dang chinh quy</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2021-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-03</code></td><td>quy_dinh_khen_thuong.pdf</td><td>Quy dinh ve khen thuong va ky luat sinh vien</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2022-01-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-04</code></td><td>quy_dinh_hoc_phi.pdf</td><td>Quy dinh hoc phi va mien giam hoc phi</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2026-09-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-05</code></td><td>quy_dinh_bang_tot_nghiep.pdf</td><td>Quy dinh cap phat bang tot nghiep</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2023-01-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-06</code></td><td>quy_dinh_dang_ky_mon.pdf</td><td>Quy dinh ve dang ky mon hoc</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2024-02-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-07</code></td><td>quy_dinh_lich_thi.pdf</td><td>Quy dinh ve lich thi va to chuc thi</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2024-02-01</td><td><span class="badge b-ok">Active</span></td></tr><tr><td><code>doc-08</code></td><td>quy_dinh_xet_tot_nghiep.pdf</td><td>Quy dinh xet tot nghiep</td><td><span class="badge b-doc">Quy che/QD</span></td><td>2023-06-01</td><td><span class="badge b-ok">Active</span></td></tr>
+  </table></div>
+</div>
+
+<script>
+function show(tab, el) {
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));
+  document.getElementById('s-'+tab).classList.add('on');
+  el.classList.add('on');
+}
+function filt(tid, val, col) {
+  document.querySelectorAll('#'+tid+' tr:not(:first-child)').forEach(r=>{
+    r.style.display = r.cells[col]&&r.cells[col].innerText.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+function filtc(tid, val, col) {
+  document.querySelectorAll('#'+tid+' tr:not(:first-child)').forEach(r=>{
+    r.style.display = !val || (r.cells[col]&&r.cells[col].innerText.toLowerCase().includes(val.toLowerCase())) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
